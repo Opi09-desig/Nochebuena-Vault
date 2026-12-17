@@ -9,6 +9,12 @@
   <meta property="og:title" content="🎄 Casita y Árbol de Nochebuena 3D" />
   <meta property="og:description" content="Deja un regalo, esfera, galletita o nochebuena en 3D. Se abre el 25 de diciembre." />
   <meta name="theme-color" content="#0b1020" />
+
+  <!-- Tipografía elegante para el título -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+
   <link rel="stylesheet" href="style.css" />
 
   <script type="importmap">
@@ -26,12 +32,18 @@
 
   <!-- Barra superior -->
   <header class="top-bar">
-    <div class="brand">
-      <span class="brand-title" id="scene-title">La Casita de Dani</span>
-      <span class="brand-sub" id="countdown-text">Se abre el 25 de diciembre</span>
+    <div class="brand-block">
+      <h1 class="brand-title" id="scene-title">La Casita de Dani</h1>
+      <div class="countdown-mini" id="countdown-box" aria-live="polite">
+        <div class="cd-pill"><span id="cd-d">00</span><small>d</small></div>
+        <div class="cd-pill"><span id="cd-h">00</span><small>h</small></div>
+        <div class="cd-pill"><span id="cd-m">00</span><small>m</small></div>
+        <div class="cd-pill"><span id="cd-s">00</span><small>s</small></div>
+      </div>
     </div>
+
     <div class="top-actions">
-      <button type="button" id="btn-toggle-inside" class="chip-btn">🏠 Entrar</button>
+      <button type="button" id="btn-toggle-inside" class="chip-btn accent-chip">🏠 Entrar</button>
       <button type="button" id="btn-customize" class="chip-btn" title="Personalizar árbol y casita">🎨 Editar</button>
       <button type="button" id="btn-new-tree" class="chip-btn" title="Crear tu propio árbol">✨ Nuevo</button>
     </div>
@@ -41,7 +53,7 @@
   <footer class="bottom-panel">
     <div class="info-row">
       <span id="gift-counter">0 detalles en la escena</span>
-      <span class="hint">Desliza para girar 360°</span>
+      <span class="hint" id="camera-hint">Desliza para girar 360°</span>
     </div>
     <div class="main-actions">
       <button type="button" id="btn-open-add" class="btn primary">🎁 Dejar detalle</button>
@@ -56,70 +68,96 @@
   <!-- Modal: Personalizar árbol y casita -->
   <div id="modal-custom" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-card">
-      <h2>Personalizar tu escena</h2>
+      <h2>Personalizar tu casita</h2>
       <form id="form-custom">
         <label>Nombre de tu casita / árbol
           <input type="text" id="input-title" maxlength="28" placeholder="Ej. La Casita de Dani" />
         </label>
 
         <div class="color-grid">
-          <label>Color del árbol
+          <label>Árbol
             <input type="color" id="color-tree" value="#15803d" />
           </label>
-          <label>Paredes casita
-            <input type="color" id="color-wall" value="#334155" />
+          <label>Paredes
+            <input type="color" id="color-wall" value="#3b4252" />
           </label>
-          <label>Techo casita
+          <label>Techo
             <input type="color" id="color-roof" value="#7f1d1d" />
           </label>
         </div>
 
         <label class="toggle-row">
           <input type="checkbox" id="toggle-lights" checked />
-          <span>Luces encendidas</span>
+          <span>Luces y chimenea encendidas</span>
         </label>
 
         <div class="modal-actions">
           <button type="button" class="btn ghost" data-close="modal-custom">Cerrar</button>
-          <button type="submit" class="btn primary">Guardar</button>
+          <button type="submit" class="btn primary">Guardar cambios</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Modal: Dejar regalo, adorno o planta -->
+  <!-- Modal: Dejar detalle anónimo (Rediseñado) -->
   <div id="modal-add" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-card">
-      <h2>Dejar detalle anónimo</h2>
-      <form id="form-add">
-        <label>¿Qué quieres poner en 3D?
-          <select id="item-type">
-            <option value="gift">🎁 Regalo bajo el árbol</option>
-            <option value="sphere">🔴 Esfera en el árbol</option>
-            <option value="cookie">🍪 Galletita en el árbol</option>
-            <option value="cane">🍬 Bastón en el árbol</option>
-            <option value="card">💌 Carta en el árbol</option>
-            <option value="plant">🌺 Planta Nochebuena</option>
-          </select>
-        </label>
+      <div class="modal-header">
+        <h2>Dejar detalle anónimo</h2>
+        <div class="live-preview" id="live-preview">
+          <span id="preview-emoji">🎁</span>
+          <span class="preview-dot" id="preview-dot-1"></span>
+          <span class="preview-dot" id="preview-dot-2"></span>
+        </div>
+      </div>
 
-        <div id="gift-shape-group">
-          <label>Forma del regalo
-            <select id="gift-shape">
-              <option value="cube">Cubo</option>
-              <option value="flat">Plano / Ancho</option>
-              <option value="tall">Alto / Rectangular</option>
-            </select>
-          </label>
+      <form id="form-add">
+        <span class="field-label">¿Qué quieres colocar en 3D?</span>
+        <div class="type-grid" id="type-grid">
+          <button type="button" class="type-card active" data-type="gift"><span>🎁</span><small>Regalo</small></button>
+          <button type="button" class="type-card" data-type="sphere"><span>🔴</span><small>Esfera</small></button>
+          <button type="button" class="type-card" data-type="cookie"><span>🍪</span><small>Galleta</small></button>
+          <button type="button" class="type-card" data-type="cane"><span>🍬</span><small>Bastón</small></button>
+          <button type="button" class="type-card" data-type="card"><span>💌</span><small>Carta</small></button>
+          <button type="button" class="type-card" data-type="plant"><span>🌺</span><small>Nochebuena</small></button>
         </div>
 
-        <div class="row" id="colors-row">
-          <label id="label-color-1">Color principal
-            <input type="color" id="item-color-1" value="#dc2626" />
-          </label>
-          <label id="label-color-2">Color moño / detalle
-            <input type="color" id="item-color-2" value="#facc15" />
-          </label>
+        <!-- Forma del regalo -->
+        <div id="gift-shape-group">
+          <span class="field-label">Forma de la caja</span>
+          <div class="shape-row" id="shape-row">
+            <button type="button" class="shape-btn active" data-shape="cube">Cubo</button>
+            <button type="button" class="shape-btn" data-shape="flat">Plano</button>
+            <button type="button" class="shape-btn" data-shape="tall">Alto</button>
+          </div>
+        </div>
+
+        <!-- Paletas de colores en círculos -->
+        <div class="palette-section">
+          <span class="field-label">Color principal</span>
+          <div class="swatch-row" id="swatch-c1">
+            <button type="button" class="swatch active" data-color="#dc2626" style="background:#dc2626"></button>
+            <button type="button" class="swatch" data-color="#2563eb" style="background:#2563eb"></button>
+            <button type="button" class="swatch" data-color="#7c3aed" style="background:#7c3aed"></button>
+            <button type="button" class="swatch" data-color="#16a34a" style="background:#16a34a"></button>
+            <button type="button" class="swatch" data-color="#d97706" style="background:#d97706"></button>
+            <button type="button" class="swatch" data-color="#ec4899" style="background:#ec4899"></button>
+            <button type="button" class="swatch" data-color="#f8fafc" style="background:#f8fafc"></button>
+            <label class="swatch custom-swatch" title="Otro color">+<input type="color" id="custom-c1" value="#dc2626" /></label>
+          </div>
+        </div>
+
+        <div class="palette-section">
+          <span class="field-label">Color de moño / detalle</span>
+          <div class="swatch-row" id="swatch-c2">
+            <button type="button" class="swatch active" data-color="#facc15" style="background:#facc15"></button>
+            <button type="button" class="swatch" data-color="#f8fafc" style="background:#f8fafc"></button>
+            <button type="button" class="swatch" data-color="#ef4444" style="background:#ef4444"></button>
+            <button type="button" class="swatch" data-color="#38bdf8" style="background:#38bdf8"></button>
+            <button type="button" class="swatch" data-color="#22c55e" style="background:#22c55e"></button>
+            <button type="button" class="swatch" data-color="#1e293b" style="background:#1e293b"></button>
+            <label class="swatch custom-swatch" title="Otro color">+<input type="color" id="custom-c2" value="#facc15" /></label>
+          </div>
         </div>
 
         <label>Mensaje secreto (anónimo, se abre el 25 dic)
@@ -134,7 +172,7 @@
     </div>
   </div>
 
-  <!-- Modal: Leer mensaje (disponible el 25 de dic) -->
+  <!-- Modal: Leer mensaje (25 de diciembre) -->
   <div id="modal-read" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-card read-card">
       <div class="read-icon">🎁</div>
