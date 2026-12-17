@@ -8,7 +8,7 @@
 
 Una experiencia navideña interactiva en **3D (360°)** construida con **Three.js**, diseñada para funcionar 100% en el navegador sin necesidad de backend ni base de datos.
 
-🔗 **Demo en vivo:** [https://opi09-desig.github.io/nochebuena-vault/](https://opi09-desig.github.io/nochebuena-vault/)
+🔗 **Demo en vivo:** https://opi09-desig.github.io/Nochebuena-Vault/
 
 ---
 
