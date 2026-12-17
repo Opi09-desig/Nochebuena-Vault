@@ -2,165 +2,148 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nochebuena Vault · Árbol, Casita y Regalos</title>
-
-  <!-- Vista previa para WhatsApp, Estados y Facebook (Open Graph) -->
-  <meta name="description" content="Decora el árbol y la casita, deja una carta, un regalo o una flor de nochebuena. Se abre el 25 de diciembre." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nochebuena 3D · Casita y Árbol</title>
+  <meta name="description" content="Entra a la casita 3D, decora el árbol o deja un regalo anónimo. Se abre el 25 de diciembre." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="🎄 La Bóveda y Casita de Nochebuena" />
-  <meta property="og:description" content="¡Entra a colgar tu esfera, carta, galletita o una nochebuena! Se desbloquea el 25 de diciembre." />
-  <meta property="og:url" content="https://Opi09-desig.github.io/nochebuena-vault/" />
-  <meta property="og:image" content="https://Opi09-desig.github.io/nochebuena-vault/preview.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#0f172a" />
-
+  <meta property="og:title" content="🎄 Casita y Árbol de Nochebuena 3D" />
+  <meta property="og:description" content="Deja un regalo, esfera, galletita o nochebuena en 3D. Se abre el 25 de diciembre." />
+  <meta name="theme-color" content="#0b1020" />
   <link rel="stylesheet" href="style.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body>
-  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <!-- Lienzo 3D -->
+  <div id="canvas-container"></div>
 
-  <main class="container">
-    <header class="hero">
-      <span class="badge">NAVIDAD 2026</span>
-      <h1>La Bóveda y Casita de Dani ✨</h1>
-      <p class="subtitle">Cuelga cartas o esferas en el árbol, decora la casita o deja una nochebuena al pie.</p>
+  <!-- Barra superior -->
+  <header class="top-bar">
+    <div class="brand">
+      <span class="brand-title" id="scene-title">La Casita de Dani</span>
+      <span class="brand-sub" id="countdown-text">Se abre el 25 de diciembre</span>
+    </div>
+    <div class="top-actions">
+      <button type="button" id="btn-toggle-inside" class="chip-btn">🏠 Entrar</button>
+      <button type="button" id="btn-customize" class="chip-btn" title="Personalizar árbol y casita">🎨 Editar</button>
+    </div>
+  </header>
 
-      <div class="countdown" id="countdown" aria-live="polite">
-        <div class="time-box"><span id="days">00</span><small>días</small></div>
-        <div class="time-box"><span id="hours">00</span><small>horas</small></div>
-        <div class="time-box"><span id="minutes">00</span><small>min</small></div>
-        <div class="time-box"><span id="seconds">00</span><small>seg</small></div>
-      </div>
+  <!-- Panel inferior -->
+  <footer class="bottom-panel">
+    <div class="info-row">
+      <span id="gift-counter">0 detalles en la escena</span>
+      <span class="hint">Desliza para girar 360°</span>
+    </div>
+    <div class="main-actions">
+      <button type="button" id="btn-open-add" class="btn primary">🎁 Dejar detalle</button>
+      <button type="button" id="btn-share" class="btn secondary">🔗 Compartir</button>
+    </div>
+    <div class="credits">Hecho por <strong>D.C</strong> y <strong>Opi</strong></div>
+  </footer>
 
-      <div class="actions">
-        <button type="button" id="btn-open-modal" class="btn primary">+ Agregar detalle</button>
-        <button type="button" id="btn-share" class="btn secondary">Copiar enlace</button>
-        <button type="button" id="btn-sticker" class="btn secondary">Sticker WhatsApp</button>
-        <button type="button" id="btn-og-image" class="btn secondary">Preview FB/WA</button>
-        <button type="button" id="btn-preview" class="btn ghost">Modo demo</button>
-      </div>
-    </header>
-
-    <!-- Escena principal: Árbol + Casita -->
-    <section class="scene" aria-label="Escena interactiva de Navidad">
-      <div class="scene-card">
-        <div class="scene-label">
-          <span>🎄 Árbol de cartas y adornos</span>
-        </div>
-        <div class="tree-wrap" id="tree-stage">
-          <div class="tree-star" aria-hidden="true">⭐</div>
-          <div class="tree-tier tier-1" aria-hidden="true"></div>
-          <div class="tree-tier tier-2" aria-hidden="true"></div>
-          <div class="tree-tier tier-3" aria-hidden="true"></div>
-          <div class="tree-trunk" aria-hidden="true"></div>
-          <div class="ornaments-layer" id="tree-items"></div>
-          <div class="lights-layer" id="tree-lights" aria-hidden="true"></div>
-        </div>
-        <div class="base-row" id="base-items" aria-label="Regalos bajo el árbol"></div>
-      </div>
-
-      <div class="scene-card">
-        <div class="scene-label">
-          <span>🏠 Casita compartida</span>
-          <div class="house-controls">
-            <label title="Color de pared">
-              <span class="sr-only">Color de pared</span>
-              <input type="color" id="house-wall-color" value="#334155" />
-            </label>
-            <label title="Color de techo">
-              <span class="sr-only">Color de techo</span>
-              <input type="color" id="house-roof-color" value="#7f1d1d" />
-            </label>
-            <button type="button" id="btn-toggle-lights" class="mini-btn" title="Encender o apagar luces">💡</button>
-          </div>
-        </div>
-
-        <div class="house-wrap" id="house-stage">
-          <div class="house-chimney" aria-hidden="true"></div>
-          <div class="house-roof" id="house-roof" aria-hidden="true">
-            <div class="roof-lights" id="house-lights"></div>
-          </div>
-          <div class="house-body" id="house-body">
-            <div class="window win-left" aria-hidden="true"></div>
-            <div class="window win-right" aria-hidden="true"></div>
-            <div class="door" aria-hidden="true"></div>
-            <div class="ornaments-layer" id="house-items"></div>
-          </div>
-          <div class="house-garden" id="house-garden" aria-label="Plantas frente a la casita"></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="stats" aria-live="polite">
-      <span id="item-count">0 detalles agregados</span>
-      <span id="unlock-status">🔒 Las cartas y regalos se abren el 25 dic</span>
-    </section>
-
-    <!-- Tarjetas de todos los detalles -->
-    <section id="items-grid" class="grid" aria-label="Lista de detalles guardados"></section>
-
-    <footer class="credits">
-      Hecho con ✨ por <strong>D.C</strong> y <strong>Opi</strong> · Navidad 2026
-    </footer>
-  </main>
-
-  <!-- Notificación tipo toast -->
+  <!-- Toast -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <!-- Modal para agregar regalo, carta, adorno o planta -->
-  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <!-- Modal: Personalizar árbol y casita -->
+  <div id="modal-custom" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-card">
-      <h2 id="modal-title">Dejar algo especial</h2>
-      <form id="item-form">
-        <label>Tu nombre (o apodo)
-          <input type="text" id="sender" maxlength="24" placeholder="Ej. Alex" required />
+      <h2>Personalizar tu escena</h2>
+      <form id="form-custom">
+        <label>Nombre de tu casita / árbol
+          <input type="text" id="input-title" maxlength="28" placeholder="Ej. La Casita de Dani" />
         </label>
 
-        <div class="row">
-          <label>¿Qué quieres poner?
-            <select id="category">
-              <option value="tree">🎄 Adorno / carta en el árbol</option>
-              <option value="base">🎁 Regalo bajo el árbol</option>
-              <option value="plant">🌺 Planta (nochebuena, etc.)</option>
-              <option value="house">🏠 Decoración en la casita</option>
-            </select>
+        <div class="color-grid">
+          <label>Color del árbol
+            <input type="color" id="color-tree" value="#15803d" />
           </label>
-
-          <label>Elige el diseño
-            <select id="icon"></select>
+          <label>Paredes casita
+            <input type="color" id="color-wall" value="#334155" />
+          </label>
+          <label>Techo casita
+            <input type="color" id="color-roof" value="#7f1d1d" />
           </label>
         </div>
 
-        <label>Mensaje secreto (se lee el 25 dic)
-          <textarea id="message" rows="3" maxlength="280" placeholder="Escribe tu carta, deseo o dedicatoria..." required></textarea>
-        </label>
-
-        <label>Color del sello / brillo
-          <input type="color" id="color" value="#38bdf8" />
+        <label class="toggle-row">
+          <input type="checkbox" id="toggle-lights" checked />
+          <span>Luces encendidas</span>
         </label>
 
         <div class="modal-actions">
-          <button type="button" id="btn-close-modal" class="btn ghost">Cancelar</button>
-          <button type="submit" class="btn primary">Colocar ahora</button>
+          <button type="button" class="btn ghost" data-close="modal-custom">Cerrar</button>
+          <button type="submit" class="btn primary">Guardar</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Modal para leer mensaje -->
-  <div id="read-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="read-sender">
-    <div class="modal-card read-card">
-      <div id="read-icon" class="read-icon" aria-hidden="true">🎁</div>
-      <h2 id="read-sender">De: Alguien</h2>
-      <span id="read-place" class="badge">En el árbol</span>
-      <p id="read-message" class="read-message"></p>
-      <button type="button" id="btn-close-read" class="btn primary">Cerrar</button>
+  <!-- Modal: Dejar regalo, adorno o planta -->
+  <div id="modal-add" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2>Dejar detalle anónimo</h2>
+      <form id="form-add">
+        <label>¿Qué quieres poner en 3D?
+          <select id="item-type">
+            <option value="gift">🎁 Regalo bajo el árbol</option>
+            <option value="sphere">🔴 Esfera en el árbol</option>
+            <option value="cookie">🍪 Galletita en el árbol</option>
+            <option value="cane">🍬 Bastón en el árbol</option>
+            <option value="card">💌 Carta en el árbol</option>
+            <option value="plant">🌺 Planta Nochebuena</option>
+          </select>
+        </label>
+
+        <!-- Opciones de forma (solo regalo) -->
+        <div id="gift-shape-group">
+          <label>Forma del regalo
+            <select id="gift-shape">
+              <option value="cube">Cubo</option>
+              <option value="flat">Plano / Ancho</option>
+              <option value="tall">Alto / Rectangular</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="row" id="colors-row">
+          <label id="label-color-1">Color principal
+            <input type="color" id="item-color-1" value="#dc2626" />
+          </label>
+          <label id="label-color-2">Color moño / detalle
+            <input type="color" id="item-color-2" value="#facc15" />
+          </label>
+        </div>
+
+        <label>Mensaje secreto (anónimo, se abre el 25 dic)
+          <textarea id="item-message" rows="3" maxlength="260" placeholder="Escribe tu mensaje sorpresa..." required></textarea>
+        </label>
+
+        <div class="modal-actions">
+          <button type="button" class="btn ghost" data-close="modal-add">Cancelar</button>
+          <button type="submit" class="btn primary">Colocar en 3D</button>
+        </div>
+      </form>
     </div>
   </div>
 
-  <script src="app.js" defer></script>
+  <!-- Modal: Leer mensaje (solo disponible el 25 de dic) -->
+  <div id="modal-read" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card read-card">
+      <div class="read-icon">🎁</div>
+      <h2>Mensaje sorpresa</h2>
+      <p id="read-text" class="read-message"></p>
+      <button type="button" class="btn primary" data-close="modal-read">Cerrar</button>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
 </body>
 </html>
