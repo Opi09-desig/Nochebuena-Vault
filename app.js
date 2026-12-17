@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
-const STORAGE_KEY = "nochebuena_3d_v2";
+const STORAGE_KEY = "nochebuena_3d_v3";
 const TARGET_DATE = new Date("2026-12-25T00:00:00");
 
 const defaultState = {
@@ -103,7 +103,7 @@ const warmInteriorLight = new THREE.PointLight(0xffb703, 2.2, 9);
 warmInteriorLight.position.set(0, 2.2, 0.6);
 scene.add(warmInteriorLight);
 
-// Plataforma circular nevada (todo unido en el mismo plano 3D)
+// Plataforma circular nevada
 const baseGeo = new THREE.CylinderGeometry(4.6, 4.8, 0.45, 48);
 const baseMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.85 });
 const baseMesh = new THREE.Mesh(baseGeo, baseMat);
@@ -113,7 +113,7 @@ scene.add(baseMesh);
 
 // --- Grupos principales ---
 const houseGroup = new THREE.Group();
-const exteriorCutaway = new THREE.Group(); // Pared frontal + techo que se ocultan al "Entrar"
+const exteriorCutaway = new THREE.Group(); // Pared frontal + techo que se vuelven traslúcidos al "Entrar"
 const treeGroup = new THREE.Group();
 const itemsGroup = new THREE.Group();
 const lightsGroup = new THREE.Group();
@@ -124,8 +124,9 @@ scene.add(treeGroup);
 scene.add(itemsGroup);
 scene.add(lightsGroup);
 
-// Materiales editables
+// Materiales editables (frontWallMat separado para no transparentar las paredes interiores)
 const wallMat = new THREE.MeshStandardMaterial({ color: state.wallColor, roughness: 0.75 });
+const frontWallMat = new THREE.MeshStandardMaterial({ color: state.wallColor, roughness: 0.75 });
 const roofMat = new THREE.MeshStandardMaterial({ color: state.roofColor, roughness: 0.7 });
 const treeMat = new THREE.MeshStandardMaterial({ color: state.treeColor, roughness: 0.65 });
 const windowMat = new THREE.MeshStandardMaterial({
@@ -134,7 +135,7 @@ const windowMat = new THREE.MeshStandardMaterial({
   emissiveIntensity: 0.8
 });
 
-// --- Construcción de la Casita 3D con detalles interiores ---
+// --- Construcción de la Casita 3D ---
 function buildHouse() {
   // Piso de madera interior
   const floor = new THREE.Mesh(
@@ -154,7 +155,7 @@ function buildHouse() {
   rug.receiveShadow = true;
   houseGroup.add(rug);
 
-  // Paredes trasera, izquierda y derecha (siempre visibles)
+  // Paredes trasera, izquierda y derecha (siempre sólidas)
   const backWall = new THREE.Mesh(new THREE.BoxGeometry(5.2, 3.2, 0.18), wallMat);
   backWall.position.set(0, 1.66, -2.35);
   backWall.castShadow = true;
@@ -171,7 +172,7 @@ function buildHouse() {
   rightWall.castShadow = true;
   houseGroup.add(rightWall);
 
-  // Detalle interior: Chimenea acogedora en la pared trasera izquierda
+  // Chimenea interior
   const fireplace = new THREE.Mesh(
     new THREE.BoxGeometry(1.1, 1.15, 0.45),
     new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.9 })
@@ -194,8 +195,8 @@ function buildHouse() {
   frame.position.set(1.45, 2.0, -2.23);
   houseGroup.add(frame);
 
-  // Parte exterior que se abre al "Entrar": pared frontal, puerta, ventanas y techo
-  const frontWall = new THREE.Mesh(new THREE.BoxGeometry(5.2, 3.2, 0.18), wallMat);
+  // Parte exterior que se vuelve traslúcida al "Entrar"
+  const frontWall = new THREE.Mesh(new THREE.BoxGeometry(5.2, 3.2, 0.18), frontWallMat);
   frontWall.position.set(0, 1.66, 2.35);
   frontWall.castShadow = true;
   exteriorCutaway.add(frontWall);
@@ -229,7 +230,7 @@ function buildHouse() {
   exteriorCutaway.add(chimney);
 }
 
-// --- Construcción del Árbol 3D (adentro de la casita) ---
+// --- Construcción del Árbol 3D ---
 function buildTree() {
   const trunk = new THREE.Mesh(
     new THREE.CylinderGeometry(0.22, 0.28, 0.65, 12),
@@ -262,7 +263,7 @@ function buildTree() {
   star.position.y = 3.26;
   treeGroup.add(star);
 
-  // Luces en espiral sobre el árbol
+  // Luces en espiral
   const bulbColors = [0xfef08a, 0x38bdf8, 0xf87171, 0x4ade80, 0xf472b6];
   for (let i = 0; i < 28; i++) {
     const t = i / 28;
@@ -282,7 +283,7 @@ function buildTree() {
   }
 }
 
-// --- Crear objetos 3D (Regalos, Esferas, Galletitas, Bastones, Cartas, Plantas) ---
+// --- Crear objetos 3D ---
 const clickableMeshes = [];
 
 function createGiftMesh(item) {
@@ -301,7 +302,6 @@ function createGiftMesh(item) {
   clickableMeshes.push(box);
   g.add(box);
 
-  // Listones
   const r1 = new THREE.Mesh(new THREE.BoxGeometry(w + 0.03, h + 0.03, 0.08), ribMat);
   r1.position.y = h / 2;
   g.add(r1);
@@ -309,7 +309,6 @@ function createGiftMesh(item) {
   r2.position.y = h / 2;
   g.add(r2);
 
-  // Moño superior
   const bow = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.03, 8, 16), ribMat);
   bow.position.y = h + 0.06;
   bow.rotation.x = Math.PI / 2;
@@ -329,7 +328,6 @@ function createPlantMesh(item) {
   clickableMeshes.push(pot);
   g.add(pot);
 
-  // Pétalos de Nochebuena
   const petalMat = new THREE.MeshStandardMaterial({ color: item.c1, roughness: 0.6 });
   for (let i = 0; i < 6; i++) {
     const petal = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.32, 6), petalMat);
@@ -376,7 +374,6 @@ function createOrnamentMesh(item) {
       new THREE.MeshStandardMaterial({ color: item.c1, roughness: 0.4 })
     );
   } else {
-    // Carta
     mainMesh = new THREE.Mesh(
       new THREE.BoxGeometry(0.24, 0.17, 0.04),
       new THREE.MeshStandardMaterial({ color: item.c1, roughness: 0.7 })
@@ -449,12 +446,23 @@ const snowPoints = new THREE.Points(
 );
 scene.add(snowPoints);
 
-// --- Aplicar personalización ---
+// --- Aplicar personalización y transparencia ---
 function applyCustomization() {
   document.getElementById("scene-title").textContent = state.title || "Mi Casita Navideña";
   treeMat.color.set(state.treeColor);
   wallMat.color.set(state.wallColor);
+  frontWallMat.color.set(state.wallColor);
   roofMat.color.set(state.roofColor);
+
+  // Hacer traslúcidos solo la pared frontal y el techo al entrar
+  exteriorCutaway.traverse((child) => {
+    if (child.isMesh && child.material) {
+      child.material.transparent = isInside;
+      child.material.opacity = isInside ? 0.18 : 1.0;
+      child.material.depthWrite = !isInside;
+    }
+  });
+
   lightsGroup.visible = state.lightsOn;
   warmInteriorLight.intensity = state.lightsOn ? 2.2 : 0.4;
   windowMat.emissiveIntensity = state.lightsOn ? 0.85 : 0.05;
@@ -464,7 +472,7 @@ function applyCustomization() {
 const btnInside = document.getElementById("btn-toggle-inside");
 btnInside.addEventListener("click", () => {
   isInside = !isInside;
-  exteriorCutaway.visible = !isInside;
+  applyCustomization();
   btnInside.textContent = isInside ? "🏡 Ver fuera" : "🏠 Entrar";
 
   if (isInside) {
@@ -488,7 +496,7 @@ renderer.domElement.addEventListener("pointerdown", (e) => {
 renderer.domElement.addEventListener("pointerup", (e) => {
   const dx = Math.abs(e.clientX - pointerDownPos.x);
   const dy = Math.abs(e.clientY - pointerDownPos.y);
-  if (dx > 6 || dy > 6) return; // Fue un giro, no un clic
+  if (dx > 6 || dy > 6) return;
 
   pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
   pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
@@ -566,7 +574,7 @@ document.getElementById("form-add").addEventListener("submit", (e) => {
   showToast("✨ ¡Colocado en 3D!");
 });
 
-// --- Compartir nativo (WhatsApp, Facebook, Android/iOS) ---
+// --- Compartir nativo ---
 document.getElementById("btn-share").addEventListener("click", async () => {
   const url = `${location.origin}${location.pathname}#data=${encodeState(state)}`;
   const shareData = {
@@ -585,6 +593,22 @@ document.getElementById("btn-share").addEventListener("click", async () => {
     showToast("🔗 Enlace copiado para compartir");
   } catch {
     prompt("Copia este enlace:", url);
+  }
+});
+
+// --- Crear tu propio árbol / nueva casita ---
+document.getElementById("btn-new-tree").addEventListener("click", () => {
+  if (confirm("¿Quieres crear una nueva casita y árbol desde cero?")) {
+    localStorage.removeItem(STORAGE_KEY);
+    history.replaceState(null, "", window.location.pathname);
+    state = structuredClone(defaultState);
+    isInside = false;
+    btnInside.textContent = "🏠 Entrar";
+    camera.position.set(0, 5.2, 10.5);
+    controls.target.set(0, 1.8, 0);
+    applyCustomization();
+    rebuildItems();
+    showToast("✨ Nueva escena lista para decorar");
   }
 });
 
@@ -612,7 +636,6 @@ function animate() {
   requestAnimationFrame(animate);
   controls.update();
 
-  // Caída de nieve
   const pos = snowGeo.attributes.position.array;
   for (let i = 0; i < snowCount; i++) {
     pos[i * 3 + 1] -= 0.015;
