@@ -90,7 +90,7 @@ controls.maxPolarAngle = Math.PI / 2 - 0.04;
 controls.target.set(0, 1.8, 0);
 
 // Luces
-const ambient = new THREE.AmbientLight(0xdbeafe, 0.65);
+const ambient = new THREE.AmbientLight(0xdbeafe, 0.7);
 scene.add(ambient);
 
 const dirLight = new THREE.DirectionalLight(0xfff7ed, 1.35);
@@ -113,7 +113,7 @@ scene.add(baseMesh);
 
 // --- Grupos principales ---
 const houseGroup = new THREE.Group();
-const exteriorCutaway = new THREE.Group(); // Pared frontal + techo que se vuelven traslúcidos al "Entrar"
+const exteriorCutaway = new THREE.Group(); // Se oculta limpiamente al entrar
 const treeGroup = new THREE.Group();
 const itemsGroup = new THREE.Group();
 const lightsGroup = new THREE.Group();
@@ -124,9 +124,8 @@ scene.add(treeGroup);
 scene.add(itemsGroup);
 scene.add(lightsGroup);
 
-// Materiales editables (frontWallMat separado para no transparentar las paredes interiores)
+// Materiales editables
 const wallMat = new THREE.MeshStandardMaterial({ color: state.wallColor, roughness: 0.75 });
-const frontWallMat = new THREE.MeshStandardMaterial({ color: state.wallColor, roughness: 0.75 });
 const roofMat = new THREE.MeshStandardMaterial({ color: state.roofColor, roughness: 0.7 });
 const treeMat = new THREE.MeshStandardMaterial({ color: state.treeColor, roughness: 0.65 });
 const windowMat = new THREE.MeshStandardMaterial({
@@ -155,7 +154,7 @@ function buildHouse() {
   rug.receiveShadow = true;
   houseGroup.add(rug);
 
-  // Paredes trasera, izquierda y derecha (siempre sólidas)
+  // Paredes trasera, izquierda y derecha (siempre visibles y sólidas)
   const backWall = new THREE.Mesh(new THREE.BoxGeometry(5.2, 3.2, 0.18), wallMat);
   backWall.position.set(0, 1.66, -2.35);
   backWall.castShadow = true;
@@ -195,22 +194,30 @@ function buildHouse() {
   frame.position.set(1.45, 2.0, -2.23);
   houseGroup.add(frame);
 
-  // Parte exterior que se vuelve traslúcida al "Entrar"
-  const frontWall = new THREE.Mesh(new THREE.BoxGeometry(5.2, 3.2, 0.18), frontWallMat);
+  // --- Fachada exterior y techo (se ocultan al entrar) ---
+  const frontWall = new THREE.Mesh(new THREE.BoxGeometry(5.2, 3.2, 0.18), wallMat);
   frontWall.position.set(0, 1.66, 2.35);
   frontWall.castShadow = true;
   exteriorCutaway.add(frontWall);
 
   const door = new THREE.Mesh(
-    new THREE.BoxGeometry(0.95, 1.65, 0.22),
+    new THREE.BoxGeometry(0.95, 1.65, 0.14),
     new THREE.MeshStandardMaterial({ color: 0x451a03, roughness: 0.7 })
   );
-  door.position.set(0, 0.9, 2.38);
+  door.position.set(0, 0.9, 2.44);
   exteriorCutaway.add(door);
 
+  // Perilla dorada de la puerta
+  const knob = new THREE.Mesh(
+    new THREE.SphereGeometry(0.05, 10, 10),
+    new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.6, roughness: 0.3 })
+  );
+  knob.position.set(0.32, 0.9, 2.52);
+  exteriorCutaway.add(knob);
+
   [-1.45, 1.45].forEach((x) => {
-    const win = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.85, 0.22), windowMat);
-    win.position.set(x, 1.85, 2.38);
+    const win = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.85, 0.14), windowMat);
+    win.position.set(x, 1.85, 2.44);
     exteriorCutaway.add(win);
   });
 
@@ -446,22 +453,15 @@ const snowPoints = new THREE.Points(
 );
 scene.add(snowPoints);
 
-// --- Aplicar personalización y transparencia ---
+// --- Aplicar personalización y vista interior ---
 function applyCustomization() {
   document.getElementById("scene-title").textContent = state.title || "Mi Casita Navideña";
   treeMat.color.set(state.treeColor);
   wallMat.color.set(state.wallColor);
-  frontWallMat.color.set(state.wallColor);
   roofMat.color.set(state.roofColor);
 
-  // Hacer traslúcidos solo la pared frontal y el techo al entrar
-  exteriorCutaway.traverse((child) => {
-    if (child.isMesh && child.material) {
-      child.material.transparent = isInside;
-      child.material.opacity = isInside ? 0.18 : 1.0;
-      child.material.depthWrite = !isInside;
-    }
-  });
+  // Ocultar fachada frontal y techo limpiamente al entrar
+  exteriorCutaway.visible = !isInside;
 
   lightsGroup.visible = state.lightsOn;
   warmInteriorLight.intensity = state.lightsOn ? 2.2 : 0.4;
@@ -476,8 +476,8 @@ btnInside.addEventListener("click", () => {
   btnInside.textContent = isInside ? "🏡 Ver fuera" : "🏠 Entrar";
 
   if (isInside) {
-    camera.position.set(0, 2.5, 4.6);
-    controls.target.set(0, 1.5, 0);
+    camera.position.set(0, 2.7, 5.2);
+    controls.target.set(0, 1.4, 0);
   } else {
     camera.position.set(0, 5.2, 10.5);
     controls.target.set(0, 1.8, 0);
