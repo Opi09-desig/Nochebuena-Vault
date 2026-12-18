@@ -10,12 +10,13 @@
   <meta property="og:description" content="Deja un regalo, esfera, galletita o nochebuena en 3D. Se abre el 25 de diciembre." />
   <meta name="theme-color" content="#0b1020" />
 
-  <!-- Tipografía elegante para el título -->
+  <!-- Tipografía elegante -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css" />
+  <!-- ?v=4 obliga al navegador a cargar la versión nueva sin caché vieja -->
+  <link rel="stylesheet" href="style.css?v=4" />
 
   <script type="importmap">
     {
@@ -71,7 +72,7 @@
       <h2>Personalizar tu casita</h2>
       <form id="form-custom">
         <label>Nombre de tu casita / árbol
-          <input type="text" id="input-title" maxlength="28" placeholder="Ej. La Casita de Dani" />
+          <input type="text" id="input-title" maxlength="28" placeholder="Ej. La Casita de Alex" />
         </label>
 
         <div class="color-grid">
@@ -99,7 +100,7 @@
     </div>
   </div>
 
-  <!-- Modal: Dejar detalle anónimo (Rediseñado) -->
+  <!-- Modal: Dejar detalle anónimo -->
   <div id="modal-add" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-header">
@@ -122,7 +123,6 @@
           <button type="button" class="type-card" data-type="plant"><span>🌺</span><small>Nochebuena</small></button>
         </div>
 
-        <!-- Forma del regalo -->
         <div id="gift-shape-group">
           <span class="field-label">Forma de la caja</span>
           <div class="shape-row" id="shape-row">
@@ -132,7 +132,6 @@
           </div>
         </div>
 
-        <!-- Paletas de colores en círculos -->
         <div class="palette-section">
           <span class="field-label">Color principal</span>
           <div class="swatch-row" id="swatch-c1">
@@ -182,6 +181,7 @@
     </div>
   </div>
 
-  <script type="module" src="app.js"></script>
+  <!-- ?v=4 obliga al navegador a cargar el JS nuevo -->
+  <script type="module" src="app.js?v=4"></script>
 </body>
 </html>
