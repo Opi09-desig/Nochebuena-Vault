@@ -1,6 +1,6 @@
 :root {
   --bg: #070b14;
-  --glass: rgba(15, 23, 42, 0.72);
+  --glass: rgba(15, 23, 42, 0.74);
   --border: rgba(255, 255, 255, 0.14);
   --text: #f8fafc;
   --muted: #94a3b8;
@@ -17,7 +17,7 @@
 
 html, body {
   width: 100%;
-  height: 100%;
+  height: 100dvh;
   overflow: hidden;
   font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   background: radial-gradient(circle at 50% 15%, #172554 0%, var(--bg) 70%);
@@ -31,7 +31,7 @@ html, body {
   touch-action: none;
 }
 
-/* Barra superior */
+/* Barra superior responsiva */
 .top-bar {
   position: fixed;
   top: 0;
@@ -43,7 +43,7 @@ html, body {
   align-items: flex-start;
   flex-wrap: wrap;
   gap: 10px;
-  padding: 14px 16px;
+  padding: 12px 14px;
   background: linear-gradient(to bottom, rgba(7, 11, 20, 0.88) 40%, transparent);
   pointer-events: none;
 }
@@ -53,12 +53,12 @@ html, body {
 .brand-block {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .brand-title {
   font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(1.25rem, 3.8vw, 1.75rem);
+  font-size: clamp(1.2rem, 3.8vw, 1.85rem);
   font-weight: 800;
   line-height: 1.1;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
@@ -75,7 +75,7 @@ html, body {
   backdrop-filter: blur(10px);
   border-radius: 10px;
   padding: 4px 8px;
-  min-width: 44px;
+  min-width: 42px;
   text-align: center;
   display: flex;
   align-items: baseline;
@@ -84,13 +84,13 @@ html, body {
 }
 
 .cd-pill span {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
 .cd-pill small {
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   color: var(--accent);
   font-weight: 600;
 }
@@ -127,26 +127,26 @@ html, body {
   left: 0;
   right: 0;
   z-index: 10;
-  padding: 14px 16px 18px;
+  padding: 12px 14px calc(14px + env(safe-area-inset-bottom, 0px));
   background: linear-gradient(to top, rgba(7, 11, 20, 0.95) 65%, transparent);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .info-row {
   width: 100%;
-  max-width: 460px;
+  max-width: 480px;
   display: flex;
   justify-content: space-between;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--muted);
 }
 
 .main-actions {
   width: 100%;
-  max-width: 460px;
+  max-width: 480px;
   display: grid;
   grid-template-columns: 1.35fr 1fr;
   gap: 10px;
@@ -167,13 +167,13 @@ html, body {
 .btn.secondary { background: var(--glass); border-color: var(--border); color: var(--text); backdrop-filter: blur(10px); }
 .btn.ghost { background: transparent; border-color: var(--border); color: var(--muted); }
 
-.credits { font-size: 0.78rem; color: var(--muted); }
+.credits { font-size: 0.76rem; color: var(--muted); }
 .credits strong { color: var(--text); }
 
 /* Toast */
 .toast {
   position: fixed;
-  top: 86px;
+  top: 90px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 40;
@@ -181,7 +181,7 @@ html, body {
   border: 1px solid rgba(56, 189, 248, 0.5);
   padding: 10px 18px;
   border-radius: 999px;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   text-align: center;
   max-width: 90vw;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
@@ -198,14 +198,14 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: 14px;
 }
 .modal.hidden { display: none; }
 
 .modal-card {
   width: 100%;
-  max-width: 440px;
-  max-height: 92vh;
+  max-width: 450px;
+  max-height: 90dvh;
   overflow-y: auto;
   background: #0f172a;
   border: 1px solid var(--border);
@@ -223,8 +223,10 @@ html, body {
 
 .modal-card h2 {
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 1.3rem;
+  font-size: 1.28rem;
+  margin-bottom: 10px;
 }
+.modal-header h2 { margin-bottom: 0; }
 
 .live-preview {
   display: flex;
@@ -249,33 +251,33 @@ form label {
   display: block;
   font-size: 0.8rem;
   color: var(--muted);
-  margin-bottom: 8px;
+  margin-bottom: 7px;
 }
 
-/* Cuadrícula de tarjetas de tipo */
+/* Tarjetas de tipo */
 .type-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
   margin-bottom: 14px;
 }
 
 .type-card {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 10px 6px;
+  border-radius: 12px;
+  padding: 9px 4px;
   color: var(--text);
   cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   transition: all 0.15s ease;
 }
 
-.type-card span { font-size: 1.45rem; }
-.type-card small { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+.type-card span { font-size: 1.35rem; }
+.type-card small { font-size: 0.7rem; color: var(--muted); font-weight: 600; }
 
 .type-card.active {
   background: rgba(56, 189, 248, 0.16);
@@ -314,13 +316,13 @@ form label {
 .swatch-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 7px;
   align-items: center;
 }
 
 .swatch {
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   border: 2px solid transparent;
   cursor: pointer;
@@ -330,7 +332,7 @@ form label {
 .swatch.active {
   border-color: #fff;
   transform: scale(1.14);
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.6);
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.65);
 }
 
 .custom-swatch {
@@ -367,20 +369,11 @@ textarea {
   font-size: 0.92rem;
 }
 
-.color-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin: 10px 0;
-}
-
-.color-grid input[type="color"] {
-  width: 100%;
-  height: 40px;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  margin-top: 4px;
+.toggles-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0 16px;
 }
 
 .toggle-row {
@@ -388,7 +381,9 @@ textarea {
   align-items: center;
   gap: 8px;
   color: var(--text);
-  margin: 10px 0 16px;
+  font-size: 0.86rem;
+  margin-bottom: 0;
+  cursor: pointer;
 }
 
 .modal-actions {
@@ -408,4 +403,12 @@ textarea {
   margin: 14px 0 18px;
   line-height: 1.5;
   white-space: pre-wrap;
+}
+
+/* Adaptación para laptop y escritorio */
+@media (min-width: 768px) {
+  .top-bar { padding: 18px 28px; }
+  .chip-btn { padding: 9px 15px; font-size: 0.88rem; }
+  .bottom-panel { padding: 16px 24px 20px; }
+  .swatch { width: 30px; height: 30px; }
 }
