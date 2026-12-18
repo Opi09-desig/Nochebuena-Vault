@@ -4,19 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Nochebuena 3D · Casita y Árbol</title>
-  <meta name="description" content="Entra a la casita 3D, decora el árbol o deja un regalo anónimo. Se abre el 25 de diciembre." />
+  <meta name="description" content="Entra a la casita 3D, decora el árbol, la corona de la puerta o deja un regalo anónimo. Se abre el 25 de diciembre." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="🎄 Casita y Árbol de Nochebuena 3D" />
-  <meta property="og:description" content="Deja un regalo, esfera, galletita o nochebuena en 3D. Se abre el 25 de diciembre." />
+  <meta property="og:description" content="Deja un regalo, esfera, galletita, adorno en la corona o nochebuena en 3D. Se abre el 25 de diciembre." />
   <meta name="theme-color" content="#0b1020" />
 
-  <!-- Tipografía elegante -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
 
-  <!-- ?v=4 obliga al navegador a cargar la versión nueva sin caché vieja -->
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="style.css?v=5" />
 
   <script type="importmap">
     {
@@ -28,7 +26,6 @@
   </script>
 </head>
 <body>
-  <!-- Lienzo 3D -->
   <div id="canvas-container"></div>
 
   <!-- Barra superior -->
@@ -75,22 +72,79 @@
           <input type="text" id="input-title" maxlength="28" placeholder="Ej. La Casita de Alex" />
         </label>
 
-        <div class="color-grid">
-          <label>Árbol
-            <input type="color" id="color-tree" value="#15803d" />
-          </label>
-          <label>Paredes
-            <input type="color" id="color-wall" value="#3b4252" />
-          </label>
-          <label>Techo
-            <input type="color" id="color-roof" value="#7f1d1d" />
-          </label>
+        <div class="palette-section">
+          <span class="field-label">Color del árbol</span>
+          <div class="swatch-row" id="swatch-tree">
+            <button type="button" class="swatch" data-color="#15803d" style="background:#15803d"></button>
+            <button type="button" class="swatch" data-color="#064e3b" style="background:#064e3b"></button>
+            <button type="button" class="swatch" data-color="#f8fafc" style="background:#f8fafc"></button>
+            <button type="button" class="swatch" data-color="#111827" style="background:#111827"></button>
+            <button type="button" class="swatch" data-color="#6d28d9" style="background:#6d28d9"></button>
+            <button type="button" class="swatch" data-color="#b91c1c" style="background:#b91c1c"></button>
+            <button type="button" class="swatch" data-color="#1d4ed8" style="background:#1d4ed8"></button>
+            <button type="button" class="swatch" data-color="#db2777" style="background:#db2777"></button>
+            <button type="button" class="swatch" data-color="#d97706" style="background:#d97706"></button>
+            <label class="swatch custom-swatch" title="Otro color">+<input type="color" id="custom-tree" value="#15803d" /></label>
+          </div>
         </div>
 
-        <label class="toggle-row">
-          <input type="checkbox" id="toggle-lights" checked />
-          <span>Luces y chimenea encendidas</span>
-        </label>
+        <div class="palette-section">
+          <span class="field-label">Paredes de la casita</span>
+          <div class="swatch-row" id="swatch-wall">
+            <button type="button" class="swatch" data-color="#3b4252" style="background:#3b4252"></button>
+            <button type="button" class="swatch" data-color="#991b1b" style="background:#991b1b"></button>
+            <button type="button" class="swatch" data-color="#78350f" style="background:#78350f"></button>
+            <button type="button" class="swatch" data-color="#1e3a8a" style="background:#1e3a8a"></button>
+            <button type="button" class="swatch" data-color="#14532d" style="background:#14532d"></button>
+            <button type="button" class="swatch" data-color="#581c87" style="background:#581c87"></button>
+            <button type="button" class="swatch" data-color="#e2e8f0" style="background:#e2e8f0"></button>
+            <button type="button" class="swatch" data-color="#18181b" style="background:#18181b"></button>
+            <button type="button" class="swatch" data-color="#9a3412" style="background:#9a3412"></button>
+            <label class="swatch custom-swatch" title="Otro color">+<input type="color" id="custom-wall" value="#3b4252" /></label>
+          </div>
+        </div>
+
+        <div class="palette-section">
+          <span class="field-label">Techo de la casita</span>
+          <div class="swatch-row" id="swatch-roof">
+            <button type="button" class="swatch" data-color="#7f1d1d" style="background:#7f1d1d"></button>
+            <button type="button" class="swatch" data-color="#0f172a" style="background:#0f172a"></button>
+            <button type="button" class="swatch" data-color="#451a03" style="background:#451a03"></button>
+            <button type="button" class="swatch" data-color="#1e3a8a" style="background:#1e3a8a"></button>
+            <button type="button" class="swatch" data-color="#14532d" style="background:#14532d"></button>
+            <button type="button" class="swatch" data-color="#475569" style="background:#475569"></button>
+            <button type="button" class="swatch" data-color="#e2e8f0" style="background:#e2e8f0"></button>
+            <label class="swatch custom-swatch" title="Otro color">+<input type="color" id="custom-roof" value="#7f1d1d" /></label>
+          </div>
+        </div>
+
+        <div class="palette-section">
+          <span class="field-label">Color de la chimenea</span>
+          <div class="swatch-row" id="swatch-chimney">
+            <button type="button" class="swatch" data-color="#475569" style="background:#475569"></button>
+            <button type="button" class="swatch" data-color="#991b1b" style="background:#991b1b"></button>
+            <button type="button" class="swatch" data-color="#57534e" style="background:#57534e"></button>
+            <button type="button" class="swatch" data-color="#18181b" style="background:#18181b"></button>
+            <button type="button" class="swatch" data-color="#d6d3d1" style="background:#d6d3d1"></button>
+            <button type="button" class="swatch" data-color="#7c2d12" style="background:#7c2d12"></button>
+            <label class="swatch custom-swatch" title="Otro color">+<input type="color" id="custom-chimney" value="#475569" /></label>
+          </div>
+        </div>
+
+        <div class="toggles-group">
+          <label class="toggle-row">
+            <input type="checkbox" id="toggle-lights" checked />
+            <span>Luces interiores y chimenea</span>
+          </label>
+          <label class="toggle-row">
+            <input type="checkbox" id="toggle-roof-lights" checked />
+            <span>Luces navideñas en el techo</span>
+          </label>
+          <label class="toggle-row">
+            <input type="checkbox" id="toggle-wreath" checked />
+            <span>Corona navideña en la puerta</span>
+          </label>
+        </div>
 
         <div class="modal-actions">
           <button type="button" class="btn ghost" data-close="modal-custom">Cerrar</button>
@@ -121,6 +175,7 @@
           <button type="button" class="type-card" data-type="cane"><span>🍬</span><small>Bastón</small></button>
           <button type="button" class="type-card" data-type="card"><span>💌</span><small>Carta</small></button>
           <button type="button" class="type-card" data-type="plant"><span>🌺</span><small>Nochebuena</small></button>
+          <button type="button" class="type-card" data-type="wreath"><span>🎀</span><small>En corona</small></button>
         </div>
 
         <div id="gift-shape-group">
@@ -181,7 +236,6 @@
     </div>
   </div>
 
-  <!-- ?v=4 obliga al navegador a cargar el JS nuevo -->
-  <script type="module" src="app.js?v=4"></script>
+  <script type="module" src="app.js?v=5"></script>
 </body>
 </html>
