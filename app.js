@@ -65,13 +65,13 @@ function showToast(text) {
   toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
 }
 
-// --- Escena Three.js con acabado profesional ---
+// --- Escena Three.js ---
 const container = document.getElementById("canvas-container");
 const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0x070b14, 0.028);
+scene.fog = new THREE.FogExp2(0x070b14, 0.022);
 
 const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 100);
-camera.position.set(0, 4.8, 10.2);
+camera.position.set(0, 5.6, 12.2);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
@@ -85,32 +85,32 @@ container.appendChild(renderer.domElement);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.dampingFactor = 0.06;
-controls.minDistance = 4.5;
-controls.maxDistance = 15;
+controls.minDistance = 5.5;
+controls.maxDistance = 18;
 controls.maxPolarAngle = Math.PI / 2 - 0.04;
-controls.target.set(0, 1.7, 0);
+controls.target.set(0, 2.0, 0);
 
 // Luces
 const ambient = new THREE.AmbientLight(0xdbeafe, 0.65);
 scene.add(ambient);
 
 const moonLight = new THREE.DirectionalLight(0xe0f2fe, 1.25);
-moonLight.position.set(6, 11, 7);
+moonLight.position.set(7, 13, 8);
 moonLight.castShadow = true;
 moonLight.shadow.mapSize.set(1024, 1024);
 scene.add(moonLight);
 
-const interiorLight = new THREE.PointLight(0xffedd5, 1.6, 8);
-interiorLight.position.set(0, 2.7, 0.4);
+const interiorLight = new THREE.PointLight(0xffedd5, 1.8, 11);
+interiorLight.position.set(0, 3.3, 0.5);
 scene.add(interiorLight);
 
-const fireLight = new THREE.PointLight(0xf97316, 2.2, 5.5);
-fireLight.position.set(-1.55, 0.75, -1.6);
+const fireLight = new THREE.PointLight(0xf97316, 2.4, 7.5);
+fireLight.position.set(-2.1, 0.85, -2.4);
 scene.add(fireLight);
 
 // Plataforma nevada exterior
 const baseMesh = new THREE.Mesh(
-  new THREE.CylinderGeometry(4.8, 5.1, 0.48, 64),
+  new THREE.CylinderGeometry(6.0, 6.3, 0.48, 64),
   new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.9 })
 );
 baseMesh.position.y = -0.24;
@@ -138,167 +138,155 @@ const glassMat = new THREE.MeshStandardMaterial({
   roughness: 0.15
 });
 
-// --- Casita cerrada con cuarto interior detallado ---
+// --- Casita ampliada (7.2 x 6.8 x 4.0) ---
 function buildHouse() {
-  // Piso de madera
   const floor = new THREE.Mesh(
-    new THREE.BoxGeometry(5.4, 0.12, 5.0),
+    new THREE.BoxGeometry(7.2, 0.12, 6.8),
     new THREE.MeshStandardMaterial({ color: 0x5c3a21, roughness: 0.78 })
   );
   floor.position.y = 0.06;
   floor.receiveShadow = true;
   houseGroup.add(floor);
 
-  // Alfombra con borde dorado
   const rugBorder = new THREE.Mesh(
-    new THREE.CylinderGeometry(1.88, 1.88, 0.03, 40),
+    new THREE.CylinderGeometry(2.15, 2.15, 0.03, 40),
     new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.9 })
   );
   rugBorder.position.y = 0.125;
   houseGroup.add(rugBorder);
 
   const rug = new THREE.Mesh(
-    new THREE.CylinderGeometry(1.75, 1.75, 0.04, 40),
+    new THREE.CylinderGeometry(2.0, 2.0, 0.04, 40),
     new THREE.MeshStandardMaterial({ color: 0x991b1b, roughness: 0.95 })
   );
   rug.position.y = 0.135;
   rug.receiveShadow = true;
   houseGroup.add(rug);
 
-  // 4 Paredes completas (el cuarto queda 100% cerrado al entrar)
-  const backWall = new THREE.Mesh(new THREE.BoxGeometry(5.4, 3.3, 0.18), wallMat);
-  backWall.position.set(0, 1.71, -2.42);
+  const backWall = new THREE.Mesh(new THREE.BoxGeometry(7.2, 4.0, 0.18), wallMat);
+  backWall.position.set(0, 2.06, -3.32);
   backWall.receiveShadow = true;
   houseGroup.add(backWall);
 
-  const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.18, 3.3, 5.0), wallMat);
-  leftWall.position.set(-2.62, 1.71, 0);
+  const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.18, 4.0, 6.8), wallMat);
+  leftWall.position.set(-3.52, 2.06, 0);
   houseGroup.add(leftWall);
 
-  const rightWall = new THREE.Mesh(new THREE.BoxGeometry(0.18, 3.3, 5.0), wallMat);
-  rightWall.position.set(2.62, 1.71, 0);
+  const rightWall = new THREE.Mesh(new THREE.BoxGeometry(0.18, 4.0, 6.8), wallMat);
+  rightWall.position.set(3.52, 2.06, 0);
   houseGroup.add(rightWall);
 
-  // Pared frontal con espacio real para ventanas
-  const frontTop = new THREE.Mesh(new THREE.BoxGeometry(5.4, 0.9, 0.18), wallMat);
-  frontTop.position.set(0, 2.91, 2.42);
+  const frontTop = new THREE.Mesh(new THREE.BoxGeometry(7.2, 1.2, 0.18), wallMat);
+  frontTop.position.set(0, 3.46, 3.32);
   houseGroup.add(frontTop);
 
-  const frontBottom = new THREE.Mesh(new THREE.BoxGeometry(5.4, 1.35, 0.18), wallMat);
-  frontBottom.position.set(0, 0.73, 2.42);
+  const frontBottom = new THREE.Mesh(new THREE.BoxGeometry(7.2, 1.4, 0.18), wallMat);
+  frontBottom.position.set(0, 0.76, 3.32);
   houseGroup.add(frontBottom);
 
-  const frontCenter = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.1, 0.18), wallMat);
-  frontCenter.position.set(0, 1.92, 2.42);
+  const frontCenter = new THREE.Mesh(new THREE.BoxGeometry(2.0, 1.4, 0.18), wallMat);
+  frontCenter.position.set(0, 2.16, 3.32);
   houseGroup.add(frontCenter);
 
-  [-2.35, 2.35].forEach((x) => {
-    const pillar = new THREE.Mesh(new THREE.BoxGeometry(0.7, 1.1, 0.18), wallMat);
-    pillar.position.set(x, 1.92, 2.42);
+  [-3.0, 3.0].forEach((x) => {
+    const pillar = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.4, 0.18), wallMat);
+    pillar.position.set(x, 2.16, 3.32);
     houseGroup.add(pillar);
   });
 
-  // Ventanas con vidrio translúcido y marco (se ve la nieve afuera desde adentro)
-  [-1.4, 1.4].forEach((x) => {
-    const pane = new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.0, 0.04), glassMat);
-    pane.position.set(x, 1.92, 2.42);
+  [-1.7, 1.7].forEach((x) => {
+    const pane = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.25, 0.04), glassMat);
+    pane.position.set(x, 2.16, 3.32);
     houseGroup.add(pane);
 
-    const hBar = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.06, 0.22), trimMat);
-    hBar.position.set(x, 1.92, 2.42);
+    const hBar = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.06, 0.22), trimMat);
+    hBar.position.set(x, 2.16, 3.32);
     houseGroup.add(hBar);
 
-    const vBar = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.05, 0.22), trimMat);
-    vBar.position.set(x, 1.92, 2.42);
+    const vBar = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.3, 0.22), trimMat);
+    vBar.position.set(x, 2.16, 3.32);
     houseGroup.add(vBar);
   });
 
-  // Puerta de madera (visible por dentro y por fuera)
   const door = new THREE.Mesh(
-    new THREE.BoxGeometry(0.95, 1.7, 0.22),
+    new THREE.BoxGeometry(1.1, 1.9, 0.22),
     new THREE.MeshStandardMaterial({ color: 0x451a03, roughness: 0.7 })
   );
-  door.position.set(0, 0.92, 2.42);
+  door.position.set(0, 1.02, 3.32);
   houseGroup.add(door);
 
-  // Zoclos / rodapiés blancos interiores
-  const zBack = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.16, 0.06), trimMat);
-  zBack.position.set(0, 0.2, -2.3);
+  const zBack = new THREE.Mesh(new THREE.BoxGeometry(7.0, 0.16, 0.06), trimMat);
+  zBack.position.set(0, 0.2, -3.2);
   houseGroup.add(zBack);
 
-  [-2.5, 2.5].forEach((x) => {
-    const zSide = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.16, 4.7), trimMat);
+  [-3.4, 3.4].forEach((x) => {
+    const zSide = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.16, 6.5), trimMat);
     zSide.position.set(x, 0.2, 0);
     houseGroup.add(zSide);
   });
 
-  // Techo interior plano + techo piramidal exterior
   const ceiling = new THREE.Mesh(
-    new THREE.BoxGeometry(5.3, 0.12, 4.9),
+    new THREE.BoxGeometry(7.1, 0.12, 6.7),
     new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.9 })
   );
-  ceiling.position.y = 3.35;
+  ceiling.position.y = 4.05;
   houseGroup.add(ceiling);
 
-  const roof = new THREE.Mesh(new THREE.ConeGeometry(4.3, 2.1, 4), roofMat);
-  roof.position.set(0, 4.4, 0);
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(5.6, 2.5, 4), roofMat);
+  roof.position.set(0, 5.3, 0);
   roof.rotation.y = Math.PI / 4;
   roof.castShadow = true;
   houseGroup.add(roof);
 
-  // Chimenea exterior
   const extChimney = new THREE.Mesh(
-    new THREE.BoxGeometry(0.55, 1.35, 0.55),
+    new THREE.BoxGeometry(0.6, 1.5, 0.6),
     new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.85 })
   );
-  extChimney.position.set(-1.35, 4.5, -1.2);
+  extChimney.position.set(-1.9, 5.4, -1.6);
   houseGroup.add(extChimney);
 
-  // Chimenea interior con repisa y calcetines navideños
   const fireplace = new THREE.Mesh(
-    new THREE.BoxGeometry(1.25, 1.15, 0.45),
+    new THREE.BoxGeometry(1.4, 1.3, 0.5),
     new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.9 })
   );
-  fireplace.position.set(-1.55, 0.68, -2.1);
+  fireplace.position.set(-2.1, 0.75, -2.95);
   houseGroup.add(fireplace);
 
   const mantle = new THREE.Mesh(
-    new THREE.BoxGeometry(1.42, 0.1, 0.54),
+    new THREE.BoxGeometry(1.6, 0.1, 0.6),
     new THREE.MeshStandardMaterial({ color: 0x451a03, roughness: 0.7 })
   );
-  mantle.position.set(-1.55, 1.28, -2.08);
+  mantle.position.set(-2.1, 1.44, -2.92);
   houseGroup.add(mantle);
 
   const fireGlow = new THREE.Mesh(
-    new THREE.BoxGeometry(0.6, 0.46, 0.22),
+    new THREE.BoxGeometry(0.68, 0.52, 0.22),
     new THREE.MeshStandardMaterial({ color: 0xfb923c, emissive: 0xea580c, emissiveIntensity: 1.6 })
   );
-  fireGlow.position.set(-1.55, 0.42, -1.86);
+  fireGlow.position.set(-2.1, 0.45, -2.68);
   houseGroup.add(fireGlow);
 
-  // 3 calcetines colgando de la chimenea
-  [-1.9, -1.55, -1.2].forEach((x, idx) => {
+  [-2.5, -2.1, -1.7].forEach((x, idx) => {
     const sock = new THREE.Mesh(
-      new THREE.BoxGeometry(0.14, 0.24, 0.08),
+      new THREE.BoxGeometry(0.15, 0.26, 0.08),
       new THREE.MeshStandardMaterial({ color: idx === 1 ? 0x16a34a : 0xdc2626 })
     );
-    sock.position.set(x, 1.08, -1.82);
+    sock.position.set(x, 1.22, -2.64);
     houseGroup.add(sock);
   });
 
-  // Cuadro en la pared trasera derecha
   const frameOuter = new THREE.Mesh(
-    new THREE.BoxGeometry(0.95, 0.68, 0.06),
+    new THREE.BoxGeometry(1.1, 0.78, 0.06),
     new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.35, roughness: 0.4 })
   );
-  frameOuter.position.set(1.45, 2.0, -2.31);
+  frameOuter.position.set(2.0, 2.3, -3.21);
   houseGroup.add(frameOuter);
 
   const frameInner = new THREE.Mesh(
-    new THREE.BoxGeometry(0.8, 0.54, 0.07),
+    new THREE.BoxGeometry(0.94, 0.62, 0.07),
     new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.8 })
   );
-  frameInner.position.set(1.45, 2.0, -2.3);
+  frameInner.position.set(2.0, 2.3, -3.2);
   houseGroup.add(frameInner);
 }
 
@@ -472,7 +460,7 @@ function rebuildItems() {
     if (item.type === "gift") {
       const mesh = createGiftMesh(item);
       const angle = item.a ?? giftIndex * 1.1;
-      const dist = 1.05 + (giftIndex % 2) * 0.4;
+      const dist = 1.15 + (giftIndex % 2) * 0.45;
       mesh.position.set(Math.cos(angle) * dist, 0.15, Math.sin(angle) * dist);
       mesh.rotation.y = angle;
       itemsGroup.add(mesh);
@@ -480,7 +468,7 @@ function rebuildItems() {
     } else if (item.type === "plant") {
       const mesh = createPlantMesh(item);
       const angle = item.a ?? 4.2 + plantIndex * 0.6;
-      mesh.position.set(Math.cos(angle) * 3.4, 0.0, Math.sin(angle) * 3.4);
+      mesh.position.set(Math.cos(angle) * 4.5, 0.0, Math.sin(angle) * 4.5);
       itemsGroup.add(mesh);
       plantIndex++;
     } else {
@@ -499,7 +487,7 @@ function rebuildItems() {
     `${state.items.length} detalle${state.items.length === 1 ? "" : "s"} en la escena`;
 }
 
-// --- Nieve 3D circular (solo cae afuera de la casita) ---
+// --- Nieve 3D circular (solo afuera de la casita) ---
 function createSnowTexture() {
   const c = document.createElement("canvas");
   c.width = 32;
@@ -518,11 +506,11 @@ const snowPos = new Float32Array(snowCount * 3);
 function placeSnowflake(i) {
   let x, z;
   do {
-    x = (Math.random() - 0.5) * 18;
-    z = (Math.random() - 0.5) * 18;
-  } while (Math.abs(x) < 2.9 && Math.abs(z) < 2.7); // Evita nevar dentro del cuarto
+    x = (Math.random() - 0.5) * 20;
+    z = (Math.random() - 0.5) * 20;
+  } while (Math.abs(x) < 3.8 && Math.abs(z) < 3.6);
   snowPos[i * 3] = x;
-  snowPos[i * 3 + 1] = Math.random() * 10;
+  snowPos[i * 3 + 1] = Math.random() * 11;
   snowPos[i * 3 + 2] = z;
 }
 for (let i = 0; i < snowCount; i++) placeSnowflake(i);
@@ -548,10 +536,10 @@ function applyCustomization() {
   wallMat.color.set(state.wallColor);
   roofMat.color.set(state.roofColor);
   lightsGroup.visible = state.lightsOn;
-  interiorLight.intensity = state.lightsOn ? 1.6 : 0.35;
+  interiorLight.intensity = state.lightsOn ? 1.8 : 0.35;
 }
 
-// --- Entrar / Salir del cuarto (cámara inmersiva real) ---
+// --- Entrar / Salir del cuarto ---
 const btnInside = document.getElementById("btn-toggle-inside");
 const camHint = document.getElementById("camera-hint");
 
@@ -561,18 +549,20 @@ btnInside.addEventListener("click", () => {
   camHint.textContent = isInside ? "Estás dentro · Gira 360°" : "Desliza para girar 360°";
 
   if (isInside) {
-    // Cámara dentro de la habitación cerrada
-    camera.position.set(0, 1.55, 2.05);
-    controls.target.set(0, 1.3, -0.3);
-    controls.minDistance = 0.8;
-    controls.maxDistance = 2.35;
+    camera.fov = 68;
+    camera.updateProjectionMatrix();
+    camera.position.set(0, 1.85, 2.95);
+    controls.target.set(0, 1.5, -0.2);
+    controls.minDistance = 1.4;
+    controls.maxDistance = 3.1;
     controls.maxPolarAngle = Math.PI / 1.85;
   } else {
-    // Cámara exterior viendo toda la casita y jardín
-    camera.position.set(0, 4.8, 10.2);
-    controls.target.set(0, 1.7, 0);
-    controls.minDistance = 4.5;
-    controls.maxDistance = 15;
+    camera.fov = 48;
+    camera.updateProjectionMatrix();
+    camera.position.set(0, 5.6, 12.2);
+    controls.target.set(0, 2.0, 0);
+    controls.minDistance = 5.5;
+    controls.maxDistance = 18;
     controls.maxPolarAngle = Math.PI / 2 - 0.04;
   }
   controls.update();
@@ -605,7 +595,7 @@ renderer.domElement.addEventListener("pointerup", (e) => {
   }
 });
 
-// --- Lógica del Modal "Dejar detalle" (tarjetas + paletas) ---
+// --- Lógica del Modal "Dejar detalle" ---
 const EMOJIS = { gift: "🎁", sphere: "🔴", cookie: "🍪", cane: "🍬", card: "💌", plant: "🌺" };
 let selectedType = "gift";
 let selectedShape = "cube";
@@ -725,20 +715,36 @@ document.getElementById("btn-share").addEventListener("click", async () => {
   }
 });
 
-// Nuevo árbol / casita
+// Nuevo árbol / casita (vacío y pide el nombre inmediatamente)
 document.getElementById("btn-new-tree").addEventListener("click", () => {
-  if (confirm("¿Quieres crear tu propia casita y árbol desde cero?")) {
+  if (confirm("¿Crear una nueva casita y árbol vacío desde cero?")) {
     localStorage.removeItem(STORAGE_KEY);
     history.replaceState(null, "", window.location.pathname);
-    state = structuredClone(defaultState);
+    state = {
+      title: "Mi Casita Navideña",
+      treeColor: "#15803d",
+      wallColor: "#3b4252",
+      roofColor: "#7f1d1d",
+      lightsOn: true,
+      items: []
+    };
     if (isInside) btnInside.click();
     applyCustomization();
     rebuildItems();
-    showToast("✨ Nueva casita lista para personalizar");
+    saveState();
+
+    const titleInput = document.getElementById("input-title");
+    titleInput.value = "";
+    document.getElementById("color-tree").value = state.treeColor;
+    document.getElementById("color-wall").value = state.wallColor;
+    document.getElementById("color-roof").value = state.roofColor;
+    document.getElementById("toggle-lights").checked = state.lightsOn;
+    document.getElementById("modal-custom").classList.remove("hidden");
+    setTimeout(() => titleInput.focus(), 50);
   }
 });
 
-// Cuenta regresiva en tiempo real (4 cajitas)
+// Cuenta regresiva en tiempo real
 function updateCountdown() {
   const diff = Math.max(0, TARGET_DATE.getTime() - Date.now());
   document.getElementById("cd-d").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
@@ -760,14 +766,12 @@ function animate() {
   const t = clock.getElapsedTime();
   controls.update();
 
-  // Parpadeo cálido del fuego de la chimenea
-  fireLight.intensity = state.lightsOn ? 2.0 + Math.sin(t * 7) * 0.25 + Math.cos(t * 13) * 0.15 : 0;
+  fireLight.intensity = state.lightsOn ? 2.2 + Math.sin(t * 7) * 0.25 + Math.cos(t * 13) * 0.15 : 0;
 
-  // Caída suave de nieve exterior
   const pos = snowGeo.attributes.position.array;
   for (let i = 0; i < snowCount; i++) {
     pos[i * 3 + 1] -= 0.014;
-    if (pos[i * 3 + 1] < 0) pos[i * 3 + 1] = 10;
+    if (pos[i * 3 + 1] < 0) pos[i * 3 + 1] = 11;
   }
   snowGeo.attributes.position.needsUpdate = true;
 
